@@ -1,0 +1,19 @@
+#ata worpress ao use kora jabe jekono json url theke data fetch kora jabe
+#html
+ <div id="list">
+
+#js code 
+function template(post){
+    return`
+    <li>${post.title}</li>
+    `
+}
+fetch("https://jsonplaceholder.typicode.com/posts")
+.then(res => res.json())
+.then(data => {
+    const list = document.getElementById("list");
+    const listItems = data.map(template).join("");
+    list.innerHTML = `<ul>${listItems}</ul>`
+})
+.catch(error => console.log(error)) ;
+
